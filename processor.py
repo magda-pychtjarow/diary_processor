@@ -2,12 +2,15 @@ import os
 from utils import *
 import re
 from llama_query import *
+import ast
 
 
 diary_entries_notebook_path = get_param_value("config.txt", "OBSIDIAN_VAULT_PATH") + get_param_value("config.txt", "DIARY_ENTRIES_PATH")
 
 assesment_entries_notebook_path = get_param_value("config.txt", "OBSIDIAN_VAULT_PATH") + get_param_value("config.txt", "ASSESMENT_PATH")
 
+
+categories = extract_categories_config("config.txt", "ENTRIES_CATEGORIES")
 
 
 def get_obsydian_notes_paths(noteboook_folder_path):
@@ -36,7 +39,7 @@ def parse_diary_entry(noteboook_file_path):
             entry = {}
 
             # Simple 1-line fields
-            fields = ["Date", "Depression", "Cycle day", "House"]
+            fields = categories
             for field in fields:
                 pattern = rf"\*\*{field}:\*\*\s*(.*)"
                 match = re.search(pattern, block)
